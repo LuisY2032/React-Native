@@ -1,4 +1,4 @@
-import { Counter } from './components'
+import { Counter, CounterWithHook, LoginPage, UsersPage } from './components'
  // import { BasicFunctions,
 //  BasicTypes,
 //  ObjectLiterals
@@ -14,8 +14,10 @@ function App() {
       {/*<BasicTypes />*/}
       {/* <ObjectLiterals />  */}
       {/* <BasicFunctions />    */} 
-      <Counter />
-      
+      {/* <Counter /> */}
+      {/* <CounterWithHook /> */}
+      {/* <LoginPage /> */}
+      <UsersPage />     
     </main>
   )
 }
