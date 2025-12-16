@@ -1,8 +1,8 @@
 
 export const BasicFunctions = () => {
 
-    const addTwoNumber= (a:number,b:number) => {
-        return a +b;
+    const addTwoNumber= (a:number,b:number):string => {
+        return '${a +b}';
     }
 
 
