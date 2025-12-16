@@ -1,18 +1,40 @@
 import axios from "axios";
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
+import type { ReqResUserListResponse, User } from "../interfaces";
+
+
+const loadUsers = async (): Promise<User[]> => {
+  try {
+    const { data } = await axios.get(
+      "https://reqres.in/app/collections/usuarios/records",
+      {
+        headers: {
+          "x-api-key": "dev_pub_4455a60cdbab4f470386c6df6ac8a3a4"
+        }
+      }
+    );
+
+    return data.data.map((item: any) => item.data);
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+};
 
 
 export const UsersPage = () => {
 
-   useEffect(() => {
-   axios.get('https://reqres.in/api/users?page=2')
-   .then( resp => console.log(resp.data))
+    const [users,setUsers] = useState<User[]>([]); 
 
-   },[]);
+    useEffect(() => {
+
+    loadUsers().then(setUsers );
+
+    },[]);
 
 
 
-  return (
+    return (
     <>
         <h3>Usuarios:</h3>
         <table>
@@ -24,13 +46,18 @@ export const UsersPage = () => {
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>avatar</td>
-                    <td>nombre</td>
-                    <td>email</td>
+                {
+                    users.map( user => (
+                
+                <tr key= {user.id}>
+                    <td><img style={{width:'50px'}} src= {user.avatar} alt="User Avatar"/></td>
+                    <td>{user.first_name}{user.last_name}</td>
+                    <td>{user.email}</td>
                 </tr>
+                    ))
+                }
             </tbody>
         </table>
     </>
-  )
+    )
 }
